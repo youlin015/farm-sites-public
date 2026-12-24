@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { site, siteDir } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string | null;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, image: pageImage = null, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+// Pages without their own image (home, categories, trust pages) share the site's default card.
+const image = pageImage ?? (existsSync(new URL('og-default.png', siteDir)) ? `${site.url}/og-default.png` : null);
+const fullTitle = title === site.name ? `${site.name}｜${site.tagline}` : `${title}｜${site.name}`;
+// build.format 'file' yields /x.html paths; Hosting serves clean URLs (cleanUrls), so canonicals must match those.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), site.url).href;
+const themeVars = `--primary:${site.theme.primary};--primary-dark:${site.theme.primaryDark};--accent:${site.theme.accent};`;
+const currentPath = Astro.url.pathname;
+const trustPages = [
+  ['/about', '關於我們'],
+  ['/editorial-policy', '編輯與審稿政策'],
+  ['/privacy', '隱私權政策'],
+  ['/disclaimer', '免責聲明'],
+  ['/contact', '聯絡我們'],
+];
+---
+<!doctype html>
+<html lang={site.locale} style={themeVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {/* Firebase default hosts (*.web.app / *.firebaseapp.com) cannot 301 by config; send visitors to the canonical domain. */}
+    <script is:inline define:vars={{ origin: site.url }}>
+      if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) && location.origin !== origin) {
+        location.replace(origin + location.pathname + location.search + location.hash);
+      }
+    </script>
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={site.theme.primary} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&text=0123456789&display=swap" media="print" onload="this.media='all'" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.locale.replace('-', '_')} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    {/* Consent Mode v2 defaults, before any Google tag: deny until the AdSense CMP records consent,
+        but only where consent is legally required (EEA, UK, CH). Elsewhere tags run normally. */}
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        wait_for_update: 500,
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+      });
+    </script>
+    {site.ads.client && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.ads.client}`} crossorigin="anonymous"></script>
+    )}
+    {site.analytics.ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4Id}`}></script>
+        <script is:inline define:vars={{ id: site.analytics.ga4Id }}>
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-name">{site.name}</span>
+          <span class="brand-tagline">{site.tagline}</span>
+        </a>
+        <nav class="cat-nav" aria-label="文章分類">
+          {site.categories.map((c) => (
+            <a href={`/category/${c.slug}`} aria-current={currentPath === `/category/${c.slug}` ? 'page' : undefined}>{c.name}</a>
+          ))}
+        </nav>
+        <div id="translate"></div>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <p class="mt-notice" id="mt-notice" hidden>本頁內容由機器自動翻譯，僅供參考，請以繁體中文原文為準。</p>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <nav aria-label="網站資訊">
+          {trustPages.map(([href, label]) => <a href={href}>{label}</a>)}
+          <a href="/rss.xml">RSS</a>
+        </nav>
+        {site.ymyl.disclaimer && <p>{site.ymyl.disclaimerText?.footer ?? '本站內容僅供一般知識參考，不能取代專業醫療建議。'}</p>}
+        <p>© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+    <script is:inline src="/translate-4.1.0.js"></script>
+    <script is:inline>
+      (function () {
+        // Crawlers (Googlebot renders JS with en-US) must index and match ads against the original text.
+        if (/bot|crawler|spider|slurp|mediapartners|adsbot|lighthouse/i.test(navigator.userAgent)) return;
+        var LOCAL = 'chinese_traditional';
+        // translate.js's own IP fallback is deprecated upstream and can switch to languages outside this list,
+        // so the browser language is mapped here instead.
+        function pickLanguage() {
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < langs.length; i++) {
+            var l = langs[i];
+            if (/^zh-(tw|hk|mo)|^zh-hant/i.test(l)) return LOCAL;
+            if (/^zh/i.test(l)) return 'chinese_simplified';
+            if (/^ja/i.test(l)) return 'japanese';
+            if (/^en/i.test(l)) return 'english';
+          }
+          return 'english';
+        }
+        function updateNotice(lang) {
+          document.getElementById('mt-notice').hidden = lang === LOCAL;
+        }
+        translate.language.setLocal(LOCAL);
+        translate.service.use('client.edge');
+        translate.selectLanguageTag.languages = 'chinese_traditional,english,chinese_simplified,japanese';
+        translate.selectLanguageTag.selectOnChange = function (event) {
+          translate.changeLanguage(event.target.value);
+          updateNotice(event.target.value);
+        };
+        translate.ignore.class.push('ad');
+        translate.ignore.tag.push('ins');
+        // A manual choice is stored by translate.js under "to" and wins over detection.
+        var lang = localStorage.getItem('to') || pickLanguage();
+        translate.to = lang;
+        updateNotice(lang);
+        translate.execute();
+        // The select only reflects the stored choice; sync it with the detected language.
+        var select = document.querySelector('.translateSelectLanguage');
+        if (select) select.value = lang;
+      })();
+    </script>
+  </body>
+</html>

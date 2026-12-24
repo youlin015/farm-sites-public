@@ -1,0 +1,112 @@
+{
+  "siteId": "daily-health",
+  "name": "日日健康",
+  "tagline": "每天一點，讓健康成為習慣",
+  "description": "日日健康提供飲食營養、運動、睡眠、慢性病保健、心理健康與生活習慣的實用健康知識，內容皆附參考來源。",
+  "locale": "zh-TW",
+  "url": "https://ririhealth.com",
+  "domains": [
+    "ririhealth.com",
+    "www.ririhealth.com",
+    "daily-health.web.app"
+  ],
+  "theme": {
+    "primary": "#1f8a5b",
+    "primaryDark": "#156644",
+    "accent": "#2f7fc1"
+  },
+  "categories": [
+    {
+      "slug": "nutrition",
+      "name": "飲食營養",
+      "description": "外食便當怎麼挑、早餐怎麼搭配、蛋白質和膳食纖維要吃多少、怎麼看懂營養標示，以及日常減鹽、少喝含糖飲料、益生菌與隔夜飯菜保存等飲食知識。內容參考衛福部國健署與食藥署資料，用生活中的例子說明均衡飲食的做法。"
+    },
+    {
+      "slug": "exercise",
+      "name": "運動",
+      "description": "每週 150 分鐘運動怎麼安排、快走與肌力訓練入門、運動前暖身和運動後收操、久坐族與肩頸僵硬的伸展，以及長輩的平衡練習與防跌重點。從不用上健身房的簡單動作開始，介紹安全又容易持續的運動習慣。"
+    },
+    {
+      "slug": "sleep",
+      "name": "睡眠",
+      "description": "成人一天要睡多久、午睡多長最剛好、睡前滑手機和下午喝咖啡如何影響睡眠、躺在床上睡不著怎麼辦，以及輪班工作者的睡眠調整方法。整理睡眠衛生的實用建議，幫助你建立穩定的作息。"
+    },
+    {
+      "slug": "chronic-care",
+      "name": "慢性病保健",
+      "description": "在家量血壓的正確方法、健檢報告的血糖與血脂怎麼看、代謝症候群與尿酸、骨質疏鬆的日常保健，以及流感疫苗、大腸癌篩檢等預防保健資訊。說明日常可以做的生活調整，就醫與用藥請依醫師建議。"
+    },
+    {
+      "slug": "mental-health",
+      "name": "心理健康",
+      "description": "壓力大時的自我照顧、放鬆呼吸練習、分辨一般擔心與焦慮、認識職業倦怠與孤獨感，以及如何陪伴心情低落的家人朋友。整理台灣可以使用的求助資源，需要時請尋求專業協助。"
+    },
+    {
+      "slug": "lifestyle",
+      "name": "生活習慣",
+      "description": "一天要喝多少水、洗手、刷牙、防曬與護眼等日常習慣，喝酒與戒菸的健康知識，以及冬天洗澡預防一氧化碳中毒等居家安全提醒。從生活中的小地方開始，了解每天的習慣如何影響長期健康。"
+    }
+  ],
+  "ymyl": {
+    "disclaimer": true,
+    "references": true,
+    "bannedTerms": {
+      "block": [
+        "保證有效",
+        "神效",
+        "特效藥",
+        "包治百病",
+        "排毒",
+        "藥到病除",
+        "立即見效"
+      ],
+      "warn": [
+        "根治",
+        "治癒",
+        "抗癌",
+        "保證",
+        "百分之百",
+        "治療",
+        "療效",
+        "降血壓",
+        "降血糖",
+        "降血脂",
+        "消炎",
+        "預防癌症"
+      ]
+    }
+  },
+  "autoPublish": false,
+  "ads": {
+    "client": "ca-pub-2658268823071600",
+    "autoAds": true,
+    "slots": {
+      "belowTitle": {
+        "enabled": true,
+        "slotId": null
+      },
+      "inArticle": {
+        "enabled": true,
+        "slotId": null,
+        "everyParagraphs": 4,
+        "maxCount": 3
+      },
+      "endOfArticle": {
+        "enabled": true,
+        "slotId": null
+      },
+      "multiplex": {
+        "enabled": true,
+        "slotId": null
+      },
+      "sidebar": {
+        "enabled": true,
+        "slotId": null
+      }
+    }
+  },
+  "analytics": {
+    "ga4Id": "G-K0B9DX48F8"
+  },
+  "contactEmail": "demo-92e54e179f@example.com"
+}

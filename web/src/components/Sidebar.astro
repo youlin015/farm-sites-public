@@ -1,0 +1,25 @@
+---
+import { adHtml } from '../lib/ads';
+import { getPublishedArticles } from '../lib/articles';
+import { site } from '../lib/site';
+
+interface Props { showLatest?: boolean }
+const { showLatest = true } = Astro.props;
+const latest = showLatest ? (await getPublishedArticles()).slice(0, 6) : [];
+const sidebarAd = adHtml('sidebar');
+---
+<aside class="sidebar">
+  <div class="sidebar-sticky">
+    {latest.length > 0 && (
+      <section class="side-box">
+        <h2>最新文章</h2>
+        <ul>{latest.map((a) => <li><a href={`/posts/${a.slug}`}>{a.title}</a></li>)}</ul>
+      </section>
+    )}
+    <section class="side-box">
+      <h2>分類</h2>
+      <ul>{site.categories.map((c) => <li><a href={`/category/${c.slug}`}>{c.name}</a></li>)}</ul>
+    </section>
+    {sidebarAd && <Fragment set:html={sidebarAd} />}
+  </div>
+</aside>

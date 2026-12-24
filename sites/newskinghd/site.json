@@ -1,0 +1,104 @@
+{
+  "siteId": "newskinghd",
+  "name": "時事小王",
+  "tagline": "把事情講清楚，判斷留給你",
+  "description": "時事小王用中立、好讀的方式解說政府與憲政制度、選舉與投票、法案與政策，整理社會事件的時間軸與各方說法，並並列公共議題的正反觀點，只呈現可查證的事實，不替任何政黨或立場背書。",
+  "locale": "zh-TW",
+  "url": "https://newskinghd.web.app",
+  "domains": [
+    "newskinghd.com",
+    "www.newskinghd.com",
+    "newskinghd.web.app"
+  ],
+  "theme": {
+    "primary": "#475569",
+    "primaryDark": "#334155",
+    "accent": "#7e22ce"
+  },
+  "categories": [
+    {
+      "slug": "government-and-constitution",
+      "name": "政府與憲政制度",
+      "description": "總統、行政院、立法院、司法院、考試院、監察院各自負責什麼，中央與地方政府如何分工，憲法與增修條文規定了哪些權力分配，用條文與官方資料說明政府怎麼運作。"
+    },
+    {
+      "slug": "elections-and-voting",
+      "name": "選舉與投票",
+      "description": "總統、立委、地方選舉與公民投票怎麼進行，選舉制度、投票資格、罷免門檻與開票流程的規定，以及歷屆選舉的官方統計數字，只說明制度與結果，不做任何投票建議。"
+    },
+    {
+      "slug": "laws-and-policies",
+      "name": "法案與政策解讀",
+      "description": "一個法案從提案、審查到三讀、公布要經過哪些程序，重要法律與政策的內容、實施日期與適用對象是什麼，依據法規原文與主管機關說明整理，並註明最新狀態以官方公告為準。"
+    },
+    {
+      "slug": "social-events",
+      "name": "社會事件始末",
+      "description": "整理重要社會事件的起因、時間軸、各方說法與後續的司法或政策結果，區分已證實的事實與當事人的主張，不替任何一方下結論。"
+    },
+    {
+      "slug": "public-issues",
+      "name": "公共議題正反觀點",
+      "description": "核能、死刑、年金改革、同婚、移工等長期有爭議的公共議題，並列支持與反對的主要理由、相關數據與各國做法，讓讀者自己做判斷。"
+    },
+    {
+      "slug": "world-politics",
+      "name": "國際政治與組織",
+      "description": "各國政治制度如何運作，聯合國、世界衛生組織、歐盟等國際組織的組成與功能，以及重要國際事件的背景與經過，以官方與國際組織的資料為基礎說明。"
+    }
+  ],
+  "ymyl": {
+    "disclaimer": true,
+    "disclaimerText": {
+      "footer": "本站內容僅供公民知識參考，不代表任何政黨或立場，也不構成法律建議。",
+      "article": "本文整理公開資料與各方說法，力求中立呈現，不代表本站支持或反對任何政黨、候選人或立場，也不構成法律建議。法規與政策可能變動，請以主管機關最新公告為準。"
+    },
+    "references": true,
+    "bannedTerms": {
+      "block": [
+        "綠蛆",
+        "藍蛆",
+        "白蛆",
+        "塔綠班",
+        "綠吱",
+        "支那",
+        "賣台",
+        "舔共",
+        "舔美",
+        "藍白拖"
+      ],
+      "warn": [
+        "獨裁",
+        "暴政",
+        "貪腐",
+        "黑金",
+        "洗腦",
+        "統戰",
+        "網軍",
+        "1450",
+        "側翼",
+        "認知作戰",
+        "民調",
+        "投給",
+        "下注",
+        "賠率"
+      ]
+    }
+  },
+  "autoPublish": false,
+  "ads": {
+    "client": "ca-pub-2658268823071600",
+    "autoAds": true,
+    "slots": {
+      "belowTitle": { "enabled": true, "slotId": null },
+      "inArticle": { "enabled": true, "slotId": null, "everyParagraphs": 4, "maxCount": 3 },
+      "endOfArticle": { "enabled": true, "slotId": null },
+      "multiplex": { "enabled": true, "slotId": null },
+      "sidebar": { "enabled": true, "slotId": null }
+    }
+  },
+  "analytics": {
+    "ga4Id": null
+  },
+  "contactEmail": "demo-92e54e179f@example.com"
+}

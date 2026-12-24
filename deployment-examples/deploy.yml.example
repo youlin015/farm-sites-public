@@ -1,0 +1,93 @@
+﻿name: deploy
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [publish]          # sent by the onArticleWritten function after a publish
+  schedule:
+    - cron: '0 21 * * *'      # 05:00 Asia/Taipei: daily safety-net rebuild
+  workflow_dispatch:
+
+# One deploy at a time; a newer trigger waits instead of cancelling a running deploy.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write             # Workload Identity Federation, no service account keys
+
+env:
+  GOOGLE_CLOUD_PROJECT: demo-project
+  FIREBASE_PROJECT: demo-project
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # needed to diff against the previous push
+
+      # Content-only pushes (articles, covers) skip the backend deploy. A failed diff
+      # (e.g. unknown "before" commit) falls through to deploying, which is the safe default.
+      - name: Detect backend changes
+        id: changes
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet "${{ github.event.before }}" "${{ github.sha }}" -- functions firestore.rules firestore.indexes.json firebase.json package-lock.json 'sites/*/site.json'; then
+            echo "backend=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "backend=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        if: steps.changes.outputs.backend == 'true'
+        run: npm test -w functions
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/812744748506/locations/global/workloadIdentityPools/github/providers/farm-sites
+          service_account: demo-service@demo-project.iam.gserviceaccount.com
+
+      - name: Build public sites (articles read from Firestore)
+        run: |
+          for dir in sites/*/; do
+            site=$(basename "$dir")
+            echo "::group::build $site"
+            SITE_ID="$site" npm run build -w web
+            echo "::endgroup::"
+          done
+
+      - name: Build admin console
+        run: npm run build -w admin
+
+      - name: Deploy backend (push with backend changes only)
+        if: steps.changes.outputs.backend == 'true'
+        run: npx --yes firebase-tools@15 deploy --only functions,firestore:rules,firestore:indexes --non-interactive --force
+
+      - name: Plan IndexNow submissions (diff build vs live)
+        run: |
+          for dir in sites/*/; do
+            site=$(basename "$dir")
+            node scripts/indexnow.mjs plan "$site" "$RUNNER_TEMP/indexnow-$site.json"
+          done
+
+      - name: Deploy hosting
+        run: npx --yes firebase-tools@15 deploy --only hosting --non-interactive
+
+      - name: Submit IndexNow
+        run: |
+          for dir in sites/*/; do
+            site=$(basename "$dir")
+            node scripts/indexnow.mjs submit "$site" "$RUNNER_TEMP/indexnow-$site.json"
+          done

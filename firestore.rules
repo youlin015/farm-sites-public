@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admins are allowlisted by verified email in /admins/{email}.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // All writes go through the article API (Admin SDK), which keeps
+    // versions, audit log and slug index consistent. Clients only read.
+    match /articles/{articleId} {
+      allow read: if isAdmin();
+      allow write: if false;
+      match /{sub=**} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

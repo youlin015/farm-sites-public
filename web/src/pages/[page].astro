@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { readFileSync, readdirSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { parseFrontMatter, renderMarkdown } from '../lib/markdown';
+import { site, siteDir } from '../lib/site';
+
+export const getStaticPaths = (() => {
+  const dir = new URL('pages/', siteDir);
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const { data, body } = parseFrontMatter(readFileSync(new URL(f, dir), 'utf8'));
+      return {
+        params: { page: f.replace(/\.md$/, '') },
+        props: { title: data.title ?? f, description: data.description ?? '', html: renderMarkdown(body) },
+      };
+    });
+}) satisfies GetStaticPaths;
+
+const { title, description, html } = Astro.props;
+const isContact = Astro.params.page === 'contact';
+---
+<Base title={title} description={description}>
+  <article class="prose" style="max-width:760px">
+    <h1 class="page-title">{title}</h1>
+    <Fragment set:html={html} />
+    {isContact && (
+      site.contactEmail
+        ? <p>聯絡信箱：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+        : <p>聯絡信箱即將公開。</p>
+    )}
+  </article>
+</Base>

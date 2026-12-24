@@ -1,0 +1,140 @@
+[
+  {
+    "id": "mock-1",
+    "siteId": "daily-health",
+    "slug": "mock-sleep-routine",
+    "title": "【版型測試】建立固定作息的 5 個步驟",
+    "summary": "這是 M1 版型測試用的假文章，正式文章會從資料庫讀取。",
+    "category": "sleep",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "這是版型測試用的段落一。\n\n段落二。\n\n段落三。\n\n段落四，內文廣告會插在這段之後。\n\n## 小標題範例\n\n段落五。\n\n- 清單項目一\n- 清單項目二\n\n段落六。\n\n段落七。\n\n段落八，第二個內文廣告位置。\n\n<script>alert('raw html should be escaped')</script>\n\n段落九。",
+    "coverImage": null,
+    "references": [
+      {
+        "title": "範例參考來源",
+        "url": "https://www.hpa.gov.tw/",
+        "publisher": "衛生福利部國民健康署"
+      }
+    ],
+    "status": "published",
+    "publishAt": null,
+    "publishedAt": "2026-12-04T08:00:00+08:00",
+    "createdAt": "2026-12-04T07:00:00+08:00",
+    "updatedAt": "2026-12-05T09:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  },
+  {
+    "id": "mock-2",
+    "siteId": "daily-health",
+    "slug": "mock-walking",
+    "title": "【版型測試】每天快走 30 分鐘的好處",
+    "summary": "版型測試用假文章，測試同分類延伸閱讀與卡片排版。",
+    "category": "exercise",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "測試段落。\n\n## 小標題\n\n測試段落。",
+    "coverImage": null,
+    "references": [],
+    "status": "published",
+    "publishAt": null,
+    "publishedAt": "2026-12-03T08:00:00+08:00",
+    "createdAt": "2026-12-03T07:00:00+08:00",
+    "updatedAt": "2026-12-03T07:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  },
+  {
+    "id": "mock-3",
+    "siteId": "daily-health",
+    "slug": "mock-draft-hidden",
+    "title": "【版型測試】草稿不應出現在網站上",
+    "summary": "狀態為 review，build 時必須被排除。",
+    "category": "nutrition",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "不應出現。",
+    "coverImage": null,
+    "references": [],
+    "status": "review",
+    "publishAt": null,
+    "publishedAt": null,
+    "createdAt": "2026-12-03T07:00:00+08:00",
+    "updatedAt": "2026-12-03T07:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  },
+  {
+    "id": "mock-breakfast",
+    "siteId": "daily-health",
+    "slug": "mock-breakfast",
+    "title": "【版型測試】早餐怎麼吃比較均衡？",
+    "summary": "測試列表排版：一份均衡早餐包含全穀、蛋白質與蔬果。",
+    "category": "nutrition",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "測試段落。",
+    "coverImage": null,
+    "references": [],
+    "status": "published",
+    "publishAt": null,
+    "publishedAt": "2026-12-02T08:00:00+08:00",
+    "createdAt": "2026-12-02T08:00:00+08:00",
+    "updatedAt": "2026-12-02T08:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  },
+  {
+    "id": "mock-stress",
+    "siteId": "daily-health",
+    "slug": "mock-stress",
+    "title": "【版型測試】下班後 10 分鐘的減壓練習",
+    "summary": "測試列表排版：簡單的呼吸與伸展，幫助轉換工作與生活節奏。",
+    "category": "mental-health",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "測試段落。",
+    "coverImage": null,
+    "references": [],
+    "status": "published",
+    "publishAt": null,
+    "publishedAt": "2026-12-01T08:00:00+08:00",
+    "createdAt": "2026-12-01T08:00:00+08:00",
+    "updatedAt": "2026-12-01T08:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  },
+  {
+    "id": "mock-water",
+    "siteId": "daily-health",
+    "slug": "mock-water",
+    "title": "【版型測試】一天要喝多少水才夠？",
+    "summary": "測試列表排版：依體重估算每日飲水量，並留意運動與天氣影響。",
+    "category": "lifestyle",
+    "tags": [
+      "mock"
+    ],
+    "bodyMarkdown": "測試段落。",
+    "coverImage": null,
+    "references": [],
+    "status": "published",
+    "publishAt": null,
+    "publishedAt": "2026-11-30T08:00:00+08:00",
+    "createdAt": "2026-11-30T08:00:00+08:00",
+    "updatedAt": "2026-11-30T08:00:00+08:00",
+    "generation": null,
+    "termWarnings": [],
+    "version": 1
+  }
+]

@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { getPublishedArticles } from '../../lib/articles';
+import { site } from '../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const all = await getPublishedArticles();
+  return site.categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category, articles: all.filter((a) => a.category === category.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, articles } = Astro.props;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.name, item: site.url },
+    { '@type': 'ListItem', position: 2, name: category.name, item: `${site.url}/category/${category.slug}` },
+  ],
+}];
+---
+<Base title={category.name} description={category.description} jsonLd={jsonLd}>
+  <div class="layout">
+    <section>
+      <nav class="breadcrumb" aria-label="麵包屑"><a href="/">首頁</a> › {category.name}</nav>
+      <h1 class="page-title">{category.name}</h1>
+      <p class="lead">{category.description}</p>
+      {articles.length === 0
+        ? <p class="empty">這個分類還沒有文章，先看看<a href="/">近期文章</a>。</p>
+        : <ol class="rows">{articles.map((a) => <ArticleRow article={a} showCategory={false} headingLevel={2} />)}</ol>}
+    </section>
+    <Sidebar />
+  </div>
+</Base>

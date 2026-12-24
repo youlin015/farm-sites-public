@@ -1,0 +1,101 @@
+{
+  "siteId": "financekinghd",
+  "name": "財經小王",
+  "tagline": "看懂錢的故事，學會理財的基本功",
+  "description": "財經小王用好讀的方式介紹貨幣與金融的歷史、經濟學基本概念、金融市場的運作原理、個人理財基礎與防詐知識，只談知識、不報明牌，也不提供任何投資建議。",
+  "locale": "zh-TW",
+  "url": "https://financekinghd.com",
+  "domains": [
+    "financekinghd.com",
+    "www.financekinghd.com",
+    "financekinghd.web.app"
+  ],
+  "theme": {
+    "primary": "#1e40af",
+    "primaryDark": "#1e3a8a",
+    "accent": "#b45309"
+  },
+  "categories": [
+    {
+      "slug": "money-history",
+      "name": "貨幣與金融史",
+      "description": "錢是怎麼出現的？從以物易物、貝殼、金屬貨幣，到北宋的交子與金本位制度，介紹貨幣與金融制度一路演變的過程，以及這些歷史對今天的影響。"
+    },
+    {
+      "slug": "economics-basics",
+      "name": "經濟學入門",
+      "description": "通貨膨脹是什麼、央行升息降息如何影響生活、價格為什麼由供給與需求決定，以及年化報酬與 72 法則等計算觀念，用生活中的例子說明經濟學的基本概念，幫助你看懂財經新聞。"
+    },
+    {
+      "slug": "how-markets-work",
+      "name": "金融市場怎麼運作",
+      "description": "股票、債券、基金與 ETF 是什麼，匯率怎麼決定，台股 T+2 交割、美股交易時間、台指期與 ETF 配息等市場制度怎麼運作。這裡只解釋概念與規則，不推薦任何標的，也不提供買賣建議。"
+    },
+    {
+      "slug": "personal-finance",
+      "name": "個人理財基礎",
+      "description": "記帳與 50/30/20 預算法、緊急預備金、複利、信用卡循環利息與信用紀錄、換外幣時的現鈔與即期匯率，以及勞保老年年金、國民年金等個人理財與退休制度的基本觀念。"
+    },
+    {
+      "slug": "scam-awareness",
+      "name": "防詐與消費者保護",
+      "description": "假投資詐騙的常見警訊、龐氏騙局從龐茲到馬多夫的歷史、老鼠會與多層次傳銷的差別，以及遇到可疑情況時可以求助的管道，幫助你辨識常見的金融詐騙手法。"
+    },
+    {
+      "slug": "finance-events",
+      "name": "財經事件與人物",
+      "description": "17 世紀荷蘭鬱金香狂熱、1929 年股市崩盤與經濟大蕭條、2008 年金融海嘯等重大財經事件，了解它們怎麼發生、影響了哪些人，以及對金融制度帶來哪些改變。"
+    }
+  ],
+  "ymyl": {
+    "disclaimer": true,
+    "disclaimerText": {
+      "footer": "本站內容僅供一般財經知識參考，不構成任何投資建議。",
+      "article": "本文內容僅供一般財經知識參考，不構成任何投資、稅務或法律建議，也不推薦任何金融商品。做出財務決定前，請評估自身狀況，必要時諮詢合格的專業人員。"
+    },
+    "references": true,
+    "bannedTerms": {
+      "block": [
+        "保證獲利",
+        "穩賺不賠",
+        "穩賺",
+        "包賺",
+        "飆股",
+        "明牌",
+        "必漲",
+        "帶單",
+        "喊單",
+        "保本保息"
+      ],
+      "warn": [
+        "投資建議",
+        "推薦買進",
+        "目標價",
+        "加密貨幣",
+        "虛擬貨幣",
+        "槓桿",
+        "當沖",
+        "期貨",
+        "貸款",
+        "借錢投資",
+        "報酬率"
+      ]
+    }
+  },
+  "autoPublish": false,
+  "ads": {
+    "client": "ca-pub-2658268823071600",
+    "autoAds": true,
+    "slots": {
+      "belowTitle": { "enabled": true, "slotId": null },
+      "inArticle": { "enabled": true, "slotId": null, "everyParagraphs": 4, "maxCount": 3 },
+      "endOfArticle": { "enabled": true, "slotId": null },
+      "multiplex": { "enabled": true, "slotId": null },
+      "sidebar": { "enabled": true, "slotId": null }
+    }
+  },
+  "analytics": {
+    "ga4Id": "G-SXDSQW79DZ"
+  },
+  "contactEmail": "demo-92e54e179f@example.com"
+}

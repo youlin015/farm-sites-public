@@ -1,0 +1,27 @@
+{
+  "projects": {
+    "default": "demo-project"
+  },
+  "targets": {
+    "demo-project": {
+      "hosting": {
+        "daily-health": [
+          "daily-health"
+        ],
+        "admin": [
+          "demo-project"
+        ],
+        "sportkinghd": [
+          "sportkinghd"
+        ],
+        "financekinghd": [
+          "financekinghd"
+        ],
+        "newskinghd": [
+          "newskinghd"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

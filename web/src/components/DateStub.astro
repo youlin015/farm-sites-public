@@ -1,0 +1,13 @@
+---
+import { dateParts } from '../lib/date';
+
+interface Props { iso: string; size?: 'lg' | 'sm' }
+const { iso, size = 'sm' } = Astro.props;
+const p = dateParts(iso);
+---
+<time class={`stub stub-${size}`} datetime={p.iso}>
+  <span class="visually-hidden">{p.year}年{p.month}月{Number(p.day)}日</span>
+  <span class="stub-month" aria-hidden="true">{p.month}月</span>
+  <span class="stub-day" aria-hidden="true">{p.day}</span>
+  {size === 'lg' && <span class="stub-week" aria-hidden="true">{p.weekday}</span>}
+</time>

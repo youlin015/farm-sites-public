@@ -1,0 +1,105 @@
+{
+  "siteId": "sportkinghd",
+  "name": "運動小王",
+  "tagline": "每一項運動，都有一段好故事",
+  "description": "運動小王介紹各類運動的起源、規則演變、經典賽事與傳奇人物，從球類、田徑、水上運動到格鬥武術與奧運，用好讀的方式認識運動的歷史與文化。",
+  "locale": "zh-TW",
+  "url": "https://sportkinghd.com",
+  "domains": [
+    "sportkinghd.com",
+    "www.sportkinghd.com",
+    "sportkinghd.web.app"
+  ],
+  "theme": {
+    "primary": "#c2410c",
+    "primaryDark": "#9a3412",
+    "accent": "#1d4ed8"
+  },
+  "categories": [
+    {
+      "slug": "ball-sports",
+      "name": "球類運動",
+      "description": "籃球、棒球、足球、網球、排球、羽球、桌球等球類運動的起源與規則演變，也介紹 NBA、中華職棒、英超、美國職棒世界大賽與亞洲冬季棒球聯盟等職業聯賽的賽制，用故事認識每一項球類運動。"
+    },
+    {
+      "slug": "athletics-gymnastics",
+      "name": "田徑與體操",
+      "description": "馬拉松為什麼是 42.195 公里、超級馬拉松有哪些形式、背向越竿與撐竿跳的技術演變、百米賽跑計時的歷史，以及體操「完美 10 分」的故事，認識田徑與體操項目的規則和紀錄。"
+    },
+    {
+      "slug": "water-sports",
+      "name": "水上運動",
+      "description": "游泳四式的由來、划龍舟的傳統與國際賽事、賽艇運動與牛津劍橋划船賽，以及從夏威夷文化走進奧運的衝浪，介紹各種水上運動的歷史與比賽方式。"
+    },
+    {
+      "slug": "combat-martial-arts",
+      "name": "格鬥與武術",
+      "description": "拳擊的昆斯伯里規則、嘉納治五郎與柔道的誕生、跆拳道與台灣的奧運金牌、擊劍三個劍種的差別，以及日本相撲的傳統與規則，認識格鬥運動與武術的源流。"
+    },
+    {
+      "slug": "outdoor-extreme",
+      "name": "戶外與極限運動",
+      "description": "人類首次登上聖母峰、環法自行車賽的由來、F1 一級方程式的賽制、滑雪與滑板的歷史，以及運動攀登的三種比賽方式，介紹戶外、賽車與極限運動背後的故事與文化。"
+    },
+    {
+      "slug": "events-olympics",
+      "name": "賽事與奧運",
+      "description": "古代與現代奧運、帕運的起源、世界盃足球賽與亞運的歷史，以及台灣奧運金牌的故事，認識國際大型賽事的由來、賽制與經典時刻。"
+    }
+  ],
+  "ymyl": {
+    "disclaimer": false,
+    "references": true,
+    "bannedTerms": {
+      "block": [
+        "穩贏",
+        "包牌",
+        "明牌",
+        "報牌",
+        "必勝投注"
+      ],
+      "warn": [
+        "運彩",
+        "下注",
+        "投注",
+        "賠率",
+        "博弈",
+        "賭盤",
+        "禁藥"
+      ]
+    }
+  },
+  "autoPublish": false,
+  "ads": {
+    "client": "ca-pub-2658268823071600",
+    "autoAds": true,
+    "slots": {
+      "belowTitle": {
+        "enabled": true,
+        "slotId": null
+      },
+      "inArticle": {
+        "enabled": true,
+        "slotId": null,
+        "everyParagraphs": 4,
+        "maxCount": 3
+      },
+      "endOfArticle": {
+        "enabled": true,
+        "slotId": null
+      },
+      "multiplex": {
+        "enabled": true,
+        "slotId": null
+      },
+      "sidebar": {
+        "enabled": true,
+        "slotId": null
+      }
+    }
+  },
+  "analytics": {
+    "ga4Id": "G-B2ZFZXW510"
+  },
+  "contactEmail": "demo-92e54e179f@example.com"
+}

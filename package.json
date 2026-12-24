@@ -1,0 +1,10 @@
+{
+  "name": "farm-sites",
+  "private": true,
+  "workspaces": ["web", "functions", "admin"],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web"
+  },
+  "engines": { "node": ">=22" }
+}

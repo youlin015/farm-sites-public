@@ -1,0 +1,27 @@
+{
+  "name": "functions",
+  "private": true,
+  "main": "lib/functions/src/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-sites.mjs",
+    "build": "npm run gen && tsc -p tsconfig.json",
+    "test": "npm run gen && vitest run test/unit",
+    "test:emulator": "npm run gen && firebase emulators:exec --only firestore --project demo-farm-sites \"vitest run test/rules test/integration\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "firebase": "^13.4.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,21 @@
+---
+import type { Article } from '../../../shared/types';
+import DateStub from './DateStub.astro';
+import { categoryName } from '../lib/site';
+import { effectiveDate } from '../lib/articles';
+
+interface Props { article: Article; showCategory?: boolean; headingLevel?: 2 | 3 }
+const { article, showCategory = true, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<li class="row">
+  <DateStub iso={effectiveDate(article)} />
+  <div class="row-body">
+    {showCategory && <a class="row-cat" href={`/category/${article.category}`}>{categoryName(article.category)}</a>}
+    <H class="row-title"><a href={`/posts/${article.slug}`}>{article.title}</a></H>
+    <p class="row-summary">{article.summary}</p>
+  </div>
+  {article.coverImage && (
+    <img class="row-thumb" src={article.coverImage.url} alt="" loading="lazy" width="160" height="120" />
+  )}
+</li>
